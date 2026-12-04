@@ -117,7 +117,18 @@ runs:
           # Function
           KERNELSU_AUTO(){
             if [[ "${{ env.KERNELSU_AUTO_FORK }}" == "xxksu" ]]; then
-                KERNELSU_AUTHOR="backslashxx"
+                KERNELSU_AUTHOR="RexxSU"
+                KERNELSU_NAME="KernelSU"
+                KERNELSU_ORIGIN_BRANCH="rebase"
+                if [[ "${{ env.SUSFS_ENABLE }}" == "true" ]]; then
+                    echo "[-] ${{ env.KERNELSU_AUTO_FORK }} doesn't support SUSFS! "
+                    false
+                else
+                    KERNELSU_BRANCH="rebase"
+                fi
+
+            elif [[ "${{ env.KERNELSU_AUTO_FORK }}" == "rsuntk" ]]; then
+                KERNELSU_AUTHOR="rsuntk"
                 KERNELSU_NAME="KernelSU"
                 KERNELSU_ORIGIN_BRANCH="master"
                 if [[ "${{ env.SUSFS_ENABLE }}" == "true" ]]; then
@@ -125,17 +136,6 @@ runs:
                     false
                 else
                     KERNELSU_BRANCH="master"
-                fi
-
-            elif [[ "${{ env.KERNELSU_AUTO_FORK }}" == "rsuntk" ]]; then
-                KERNELSU_AUTHOR="rsuntk"
-                KERNELSU_NAME="KernelSU"
-                KERNELSU_ORIGIN_BRANCH="main"
-                if [[ "${{ env.SUSFS_ENABLE }}" == "true" ]]; then
-                    echo "[-] ${{ env.KERNELSU_AUTO_FORK }} doesn't support SUSFS! "
-                    false
-                else
-                    KERNELSU_BRANCH="main"
                 fi
 
             elif [[ "${{ env.KERNELSU_AUTO_FORK }}" == "sukisu" ]]; then
